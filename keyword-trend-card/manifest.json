@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "키워드 트렌드 카드",
+  "version": "1.2.0",
+  "description": "텍스트를 드래그하고 우클릭 메뉴의 '트렌드 보기'를 누르면 네이버 월간 검색량과 구글 트렌드(웹·유튜브) 카드를 띄웁니다.",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://trends.google.com/*",
+    "https://api.searchad.naver.com/*",
+    "https://ac.search.naver.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

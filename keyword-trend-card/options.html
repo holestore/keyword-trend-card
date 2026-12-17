@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>키워드 트렌드 카드 설정</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:620px;margin:32px auto;padding:0 16px;color:#222}
+  h1{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  h2{font-size:16px;margin:28px 0 8px}
+  .lead{color:#555;margin-top:0}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .badge.on{background:#e3f7ea;color:#0a7a35}.badge.off{background:#fdecec;color:#b42318}
+  ol{padding-left:20px}ol li{margin:6px 0}
+  code{background:#f2f2f4;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;font-family:inherit}
+  button{margin:16px 8px 0 0;padding:8px 14px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer;font-size:14px}
+  button.primary{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:600}
+  .hint{color:#666;font-size:12.5px}
+  .box{background:#f7f7f9;border:1px solid #e5e5ea;border-radius:10px;padding:12px 16px}
+  #status{margin-top:12px;white-space:pre-wrap;font-weight:600}
+  a{color:#0b63ce}
+</style>
+</head>
+<body>
+<h1><img src="icons/icon48.png" width="32" height="32" alt="">키워드 트렌드 카드</h1>
+<p class="lead">텍스트를 드래그하고 우클릭 → <b>트렌드 보기</b>를 누르면 네이버 월간 검색량과 구글 트렌드(웹·유튜브)를 카드로 보여줍니다.</p>
+<p>네이버 연결 상태: <span id="badge" class="badge off">확인 중</span></p>
+
+<div class="box">
+  <b>구글 트렌드</b>는 따로 설정할 것이 없어요. 설치하자마자 바로 나옵니다.<br>
+  <b>네이버 월간 검색량</b>은 본인의 네이버 검색광고 API 키를 한 번 등록해야 나옵니다. 무료이고, 광고비를 충전할 필요도 없어요.
+</div>
+
+<h2>1단계. 네이버 검색광고 API 키 발급 (무료, 약 3분)</h2>
+<ol>
+  <li><a href="https://ads.naver.com" target="_blank" rel="noopener">네이버 광고주센터(ads.naver.com)</a>에 네이버 아이디로 로그인하세요. 광고 계정이 없으면 화면 안내대로 검색광고 계정을 하나 만드세요.</li>
+  <li>광고 계정에 들어가서 <b>검색광고 → 도구 → SA API 사용 관리</b>를 여세요.<br>
+    <span class="hint">주소창이 <code>ads.naver.com/manage/ad-accounts/숫자/...</code> 형태라면 끝부분을 <code>/sa/tool/api</code>로 바꿔도 바로 열립니다.</span></li>
+  <li><b>네이버 검색광고 API 서비스 신청</b> → 약관 확인 → <b>저장하기</b>를 누르면 <b>엑세스라이선스</b>와 <b>비밀키</b>가 바로 발급됩니다.<br>
+    <span class="hint">메뉴가 안 보이면 계정 책임자 권한이 없는 경우예요. 계정 책임자에게 권한을 받으세요.</span></li>
+  <li><b>CUSTOMER_ID</b>는 같은 화면에 표시됩니다. 따로 없으면 주소창의 <code>ad-accounts/</code> 뒤 숫자가 CUSTOMER_ID예요. 주소를 통째로 붙여넣어도 숫자만 알아서 뽑아요.</li>
+</ol>
+
+<h2>2단계. 아래에 붙여넣고 저장</h2>
+<label for="customerId">CUSTOMER_ID</label>
+<input type="text" id="customerId" autocomplete="off" placeholder="예: 1234567 (광고계정 주소를 붙여넣어도 됨)">
+<label for="accessLicense">엑세스라이선스</label>
+<input type="text" id="accessLicense" autocomplete="off" placeholder="0100000000...">
+<label for="secretKey">비밀키</label>
+<input type="password" id="secretKey" autocomplete="off" placeholder="AQAAAA...">
+<div>
+  <button id="save" class="primary">연결 확인 후 저장</button>
+  <button id="remove">키 삭제</button>
+  <button id="clear">캐시 비우기 · 구글 대기 해제</button>
+</div>
+<div id="status"></div>
+
+<h2>보안 안내</h2>
+<p class="hint">
+  키는 이 브라우저 안(chrome.storage.local)에만 저장되고, 네이버 검색광고 API 서버(api.searchad.naver.com) 말고는 어디로도 보내지 않아요. 개발자도 키를 볼 수 없어요.<br>
+  이 키는 조회뿐 아니라 광고 계정 관리 권한도 가지고 있으니 다른 사람과 공유하지 마세요. 노출이 의심되면 SA API 사용 관리 화면에서 바로 재발급하고 여기 다시 등록하면 됩니다.
+</p>
+
+<h2>자주 묻는 것</h2>
+<p class="hint">
+  <b>"구글이 잠시 요청을 막았어요"가 떠요.</b> 구글 트렌드에 공식 API가 없어서, 짧은 시간에 여러 번 조회하면 구글이 잠깐 막아요. 막히면 한 번 자동으로 다시 시도하고, 그래도 막히면 2분 쉬어요(계속 막히면 최대 16분까지 늘어나요). 카드의 '지금 다시 시도'로 바로 재시도할 수도 있고, 네이버 결과는 그대로 나와요. 한 번 본 키워드는 24시간 저장되어 다시 요청하지 않아요.
+</p>
+<script src="options.js"></script>
+</body>
+</html>
